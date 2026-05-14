@@ -1,0 +1,430 @@
+﻿@{ Layout = null; }
+@{ var rows = Model.Rows as List<CashBookRowViewModel>; }
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Cash & Bank Book</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            font-size: 12px;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+
+        .sticky-controls {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+            padding: 15px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .action-btn {
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 140px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .print-btn {
+            background: linear-gradient(145deg, #1cb92e, #0e7490);
+            color: white;
+        }
+
+        .print-btn:hover {
+            background: linear-gradient(145deg, #0e7490, #155e75);
+            box-shadow: 0 6px 16px rgba(8, 145, 178, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .close-btn {
+            background: linear-gradient(145deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .close-btn:hover {
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .action-btn:active {
+            transform: translateY(0px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 5px;
+        }
+
+        th {
+            text-align: center;
+            background-color: #0891b2;
+            color: white;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f0f9ff;
+        }
+
+        tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        tbody tr:hover {
+            background-color: #e0f2fe;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .posted-watermark {
+            position: absolute;
+/*            top: 10px;
+            left: 10px;*/
+            background-color: #ff4444;
+            color: white;
+            padding: 8px 16px;
+            font-weight: bold;
+            font-size: 18px;
+            border: 3px solid #cc0000;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transform: rotate(-15deg);
+            letter-spacing: 2px;
+            
+        }
+
+        .signature-section {
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .signature-table {
+            width: 100%;
+            border: none;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .signature-table td {
+            border: none;
+            padding: 5px;
+            width: 33.33%;
+            vertical-align: top;
+            text-align: center;
+        }
+
+        .signature-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .signature-line {
+            border-top: 1px dashed #000;
+            width: 150px;
+            height: 1px;
+            margin: 35px auto 5px auto;
+        }
+
+        .signature-label {
+            margin-top: 5px;
+            font-size: 11px;
+        }
+
+        .print-date {
+            text-align: center;
+            margin-top: 15px;
+            font-style: italic;
+            font-size: 10px;
+        }
+
+        @@media screen {
+            .sticky-controls {
+                display: flex;
+            }
+
+            body {
+                padding: 20px;
+                padding-top: 80px;
+            }
+
+            thead {
+                position: sticky;
+                top: 80px;
+                z-index: 999;
+                background: white;
+            }
+
+            tfoot .signature-section {
+                display: none;
+            }
+
+            .page-end-signature {
+                display: block;
+            }
+        }
+
+        @@media print {
+
+            @@page {
+                margin: 7mm;
+                size: A4 portrait;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            .sticky-controls {
+                display: none !important;
+            }
+
+            thead {
+                display: table-header-group;
+                position: static;
+            }
+
+            tfoot {
+                display: table-footer-group;
+            }
+
+            tr {
+                page-break-inside: avoid;
+            }
+
+            .page-end-signature {
+                display: none !important;
+            }
+
+            tfoot .signature-section {
+                display: block;
+            }
+
+            .posted-watermark {
+                position: fixed;
+                top: 5mm;
+                left: 5mm;
+            }
+
+            th {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            tbody tr {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sticky-controls">
+        <button class="action-btn print-btn" onclick="printPDF()">
+            <span>🖨</span> Print Report
+        </button>
+        <button class="action-btn close-btn" onclick="window.close()">
+            <span>✖</span> Close Window
+        </button>
+    </div>
+
+    @if (rows != null && rows.Any() && rows.All(r => r.IsPosted == "Posted"))
+    {
+<div class="posted-watermark">POSTED</div>}
+
+    <table>
+        <thead>
+            <tr>
+                <th colspan="7" style="border:none">
+                    <div class="center bold" style="font-size:30px; margin-bottom:5px;">
+                        @Model.Header.OrganizationName
+                    </div>
+                    <div class="center bold" style="font-size: 20px; margin-bottom:5px;">
+                        Statement of Cash & Bank Book
+                    </div>
+                    <div class="center" style="font-size: 20px; margin-bottom:5px;">
+                        <strong>Office:</strong> @Model.Header.OfficeName (@Model.Header.OfficeCode) &nbsp;
+                    </div>
+                    <div class="center" style="font-size: 20px; margin-bottom:5px;">
+                        <strong>Date:</strong> @Model.Header.DateRange &nbsp;
+                    </div>
+                    <div class="center" style="font-size: 20px; margin-bottom:5px;">
+                        <strong>Cash In Hand:</strong> @Model.Header.CashInHand
+                    </div>
+                </th>
+            </tr>
+
+            <tr>
+                <th rowspan="2">Voucher No</th>
+                <th rowspan="2">Account Name</th>
+                <th rowspan="2">Description</th>
+                <th colspan="2">Cash</th>
+                <th colspan="2">Bank</th>
+            </tr>
+            <tr>
+                <th>Receipt</th>
+                <th>Payment</th>
+                <th>Receipt</th>
+                <th>Payment</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr class="bold">
+                <td colspan="3">Opening Balance</td>
+                <td class="right">@Model.OpeningCash.ToString("N2")</td>
+                <td class="right">0.00</td>
+                <td class="right">@Model.OpeningBank.ToString("N2")</td>
+                <td class="right">0.00</td>
+            </tr>
+            @foreach (var r in Model.Rows)
+            {
+<tr>
+    <td>@r.VoucherNo</td>
+    <td>@r.AccountCode-@r.AccountName</td>
+    <td>@r.Description</td>
+    <td class="right">@r.CashReceipt.ToString("N2")</td>
+    <td class="right">@r.CashPayment.ToString("N2")</td>
+    <td class="right">@r.BankReceipt.ToString("N2")</td>
+    <td class="right">@r.BankPayment.ToString("N2")</td>
+</tr>            }
+
+            <tr class="bold">
+                <th colspan="3">Sum Of Transaction</th>
+                <th class="right">@Model.TotalCashReceipt.ToString("N2")</th>
+                <th class="right">@Model.TotalCashPayment.ToString("N2")</th>
+                <th class="right">@Model.TotalBankReceipt.ToString("N2")</th>
+                <th class="right">@Model.TotalBankPayment.ToString("N2")</th>
+            </tr>
+
+            <tr class="bold">
+                <th colspan="3">Closing Balance</th>
+                <th class="right">@Model.ClosingCash.ToString("N2")</th>
+                <th></th>
+                <th class="right">@Model.ClosingBank.ToString("N2")</th>
+                <th></th>
+            </tr>
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="7" style="border: none; padding: 0;">
+                    <div class="signature-section">
+                        <table class="signature-table">
+                            <tr>
+                                <td>
+                                    <span class="signature-title">Prepared By</span>
+                                    <div class="signature-line"></div>
+                                    <span class="signature-label">Name & Signature</span>
+                                </td>
+                                <td>
+                                    <span class="signature-title">Checked By</span>
+                                    <div class="signature-line"></div>
+                                    <span class="signature-label">Name & Signature</span>
+                                </td>
+                                <td>
+                                    <span class="signature-title">Approved By</span>
+                                    <div class="signature-line"></div>
+                                    <span class="signature-label">Name & Signature</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div class="print-date">
+                            Print Date : @DateTime.Now.ToString("dd-MMM-yyyy hh:mm:ss tt")
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="page-end-signature">
+        <div class="signature-section">
+            <table class="signature-table">
+                <tr>
+                    <td>
+                        <span class="signature-title">Prepared By</span>
+                        <div class="signature-line"></div>
+                        <span class="signature-label">Name & Signature</span>
+                    </td>
+                    <td>
+                        <span class="signature-title">Checked By</span>
+                        <div class="signature-line"></div>
+                        <span class="signature-label">Name & Signature</span>
+                    </td>
+                    <td>
+                        <span class="signature-title">Approved By</span>
+                        <div class="signature-line"></div>
+                        <span class="signature-label">Name & Signature</span>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="print-date">
+                Print Date : @DateTime.Now.ToString("dd-MMM-yyyy hh:mm:ss tt")
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function printPDF() {
+            window.print();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\gBanker.Service\obj\Debug\gBanker.Service.csproj.AssemblyReference.cache
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\gBanker.Service\obj\Debug\gBanker.Service.csproj.CoreCompileInputs.cache

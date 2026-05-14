@@ -1,0 +1,905 @@
+﻿@{
+    ViewBag.Title = "gBanker";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+    var employeeMaping = ViewBag.EmployeeOfficeMappings as List<SelectListItem> ?? new List<SelectListItem>();
+    var showBranchPopup = (bool)ViewBag.ShowPopup;
+}
+
+<style>
+    #div_division.row > div select {
+        background-color: #f4f6f9 !important;
+    }
+
+    .list-group .list-group-item {
+        font-size: 11px;
+        padding: 5px 15px !important;
+    }
+
+    .hinfo1 .list-group .list-group-item {
+        background-color: #f4f6f9 !important;
+    }
+
+        .hinfo1 .list-group .list-group-item:first-child,
+        .hinfo2 .list-group .list-group-item:first-child {
+            font-size: 11px;
+            padding: 5px 5px !important;
+        }
+
+    .list-group-item-head {
+        color: white;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    .list-group-item-head-1 {
+        background: linear-gradient(to right, #01a9ac, #01dbdf);
+    }
+
+    .list-group-item-head-2 {
+        background: linear-gradient(to right, #9d7ab9, #a889c1);
+    }
+
+    .list-group-item-head-3 {
+        background: linear-gradient(to right, #3a90c2, #7abce3);
+    }
+
+    .list-group-item-head-4 {
+        background: linear-gradient(to right, #ff7d70, #ff8b80);
+    }
+
+    .list-group-item-head-5 {
+        color: #01a9ac;
+        background-color: #f9fafd;
+    }
+
+    .list-group-item-head-6 {
+        color: #8d6da6;
+        background-color: #f9fafd;
+    }
+
+    .list-group-item-head-7 {
+        color: #3481ae;
+        background-color: #f9fafd;
+    }
+
+    .list-group-item-head-8 {
+        color: #ff6f61;
+        background-color: #f9fafd;
+    }
+
+    ul.list-group .list-group-item .badge {
+        font-size: 10px;
+    }
+
+    ul.list-group.list-group-1 .list-group-item .badge {
+        background-color: #01a9ac;
+    }
+
+    ul.list-group.list-group-2 .list-group-item .badge {
+        background-color: #9d7ab9;
+    }
+
+    ul.list-group.list-group-3 .list-group-item .badge {
+        background-color: #3a90c2;
+    }
+
+    ul.list-group.list-group-4 .list-group-item .badge {
+        background-color: #ff7d70;
+    }
+
+    ul.list-group.list-group-1 .list-group-item:nth-child(4) {
+        color: #1e854f;
+        font-weight: 500;
+    }
+
+    ul.list-group.list-group-5 .list-group-item .badge {
+        background-color: unset;
+        border: 1px solid transparent;
+        border-color: #33babc;
+        color: #01a9ac;
+    }
+
+    ul.list-group.list-group-6 .list-group-item .badge {
+        background-color: unset;
+        border: 1px solid transparent;
+        border-color: #a687c0;
+        color: #9d7ab9;
+    }
+
+    ul.list-group.list-group-7 .list-group-item .badge {
+        background-color: unset;
+        border: 1px solid transparent;
+        border-color: #4d9bc8;
+        color: #3a90c2;
+    }
+
+    ul.list-group.list-group-8 .list-group-item .badge {
+        background-color: unset;
+        border: 1px solid transparent;
+        border-color: #ff7d70;
+        color: #ff6f61;
+    }
+</style>
+
+<script type="text/javascript" src="~/Scripts/gbanker/login.js"></script>
+
+
+@if (ViewBag.Expire_Msg != null)
+{
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-danger alert-dismissible" role="alert">
+                @ViewBag.Expire_Msg
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Panel start -->
+<div id="div_division" class="row" style="margin-bottom: 1.15rem;">
+    @Html.Label(ViewData["OfficeLevel"].ToString(), new { @ID = "lblOffcLevel", style = "display:none;" })
+    @Html.Label(ViewData["FirstLevel"].ToString(), new { @ID = "lblFirstLevel", style = "display:none;" })
+    @Html.Label(ViewData["SecondLevel"].ToString(), new { @ID = "lblSecondLevel", style = "display:none;" })
+    @Html.Label(ViewData["ThirdLevel"].ToString(), new { @ID = "lblThirdLevel", style = "display:none;" })
+    @Html.Label(ViewData["FourthLevel"].ToString(), new { @ID = "lblFourthLevel", style = "display:none;" })
+    <div class="col-lg-3 col-md-4 col-sm-6">@Html.DropDownList("HOList", null, new { @ID = "ddlHO", @class = "form-select form-select-sm", style = "border-color: #b2e5e6;" })</div>
+    <div class="col-lg-3 col-md-4 col-sm-6">@Html.DropDownList("ZoneList", null, new { @ID = "ddlZone", @class = "form-select form-select-sm", style = "border-color: #d7c9e3;" })</div>
+    <div class="col-lg-3 col-md-4 col-sm-6"> <div class="bl_AreaList"> @Html.DropDownList("AreaList", null, new { @ID = "ddlArea", @class = "form-select form-select-sm", style = "border-color: #c3ddec;" })</div></div>
+    <div class="col-lg-3 col-md-4 col-sm-6"> <div class="bl_OfficeList"> @Html.DropDownList("OfficeList", null, new { @ID = "ddlOffice1", @class = "form-select form-select-sm", style = "border-color: #ffd8d4;" }) </div> </div>
+</div>
+
+<div class="row hinfo1">
+    <div class="col-lg-3 col-md-4 col-sm-6">
+        <ul class="list-group list-group-1">
+            <li class="list-group-item list-group-item-head list-group-item-head-1">Loan Recovery Status</li>
+            <li class="list-group-item">Recoverable <span id="lg11" class="badge bg-primary rounded-pill counter">0</span></li>
+            <li class="list-group-item">Recovered <span id="lg12" class="badge bg-primary rounded-pill counter">0</span></li>
+            <li class="list-group-item">OTR <span class="badge rounded-pill"><span id="lg13" class="counter">0</span>%</span></li>
+        </ul>
+    </div>
+    <div class="col-lg-3 col-md-4 col-sm-6">
+        <ul class="list-group list-group-2">
+            <li class="list-group-item list-group-item-head list-group-item-head-2">Loan Due & Savings Summary</li>
+            <li class="list-group-item">Total Due Loanee <span id="lg21" class="badge bg-primary rounded-pill counter">0</span></li>
+            <li class="list-group-item">Total Due Amount <span id="lg22" class="badge bg-primary rounded-pill counter">0</span></li>
+            <li class="list-group-item">Total Savings <span id="lg23" class="badge bg-primary rounded-pill counter">0</span></li>
+
+        </ul>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+        <ul class="list-group list-group-3">
+            <li class="list-group-item list-group-item-head list-group-item-head-3">Loan Portfolio Summary</li>
+            <li class="list-group-item">Total Disbursement <span id="lg31" class="badge rounded-pill counter">0</span></li>
+            <li class="list-group-item">Total Outstanding <span id="lg32" class="badge rounded-pill counter">0</span></li>
+            <li class="list-group-item"> <span id="lg33" class="badge rounded-pill counter">0</span></li>
+        </ul>
+    </div>
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+        <ul class="list-group list-group-4">
+            <li class="list-group-item list-group-item-head list-group-item-head-4">Member Statistics</li>
+            <li class="list-group-item">Total Member <span id="lg41" class="badge bg-primary rounded-pill counter">0</span></li>
+            <li class="list-group-item">Active Members <span id="lg42" class="badge rounded-pill counter">0</span></li>
+            <li class="list-group-item">Waiting for Loan <span id="lg43" class="badge rounded-pill counter">0</span></li>
+        </ul>
+    </div>
+</div>
+
+<div class="row hinfo2">
+    <div class="col-lg-3 col-md-4 col-sm-6">
+        <ul class="list-group list-group-5">
+            <li class="list-group-item list-group-item-head list-group-item-head-5">Profit/Loss(100K)</li>
+            <li class="list-group-item">Income <span id="lg51" class="badge rounded-pill counter">0</span></li>
+            <li class="list-group-item">Expenditure <span id="lg52" class="badge rounded-pill counter">0</span></li>
+            <li class="list-group-item">Profit/Loss <span id="lg53" class="badge rounded-pill counter">0</span></li>
+        </ul>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+        <ul class="list-group list-group-6">
+            <li class="list-group-item list-group-item-head list-group-item-head-6">Today's Loan Transactions Summary</li>
+            <li class="list-group-item">Today's Due<span id="lg61" class="badge rounded-pill counter">0</span></li>
+            <li class="list-group-item">Today's Recovery <span id="lg62" class="badge rounded-pill counter">0</span></li>
+            <li class="list-group-item">Today's Disbursement <span id="lg63" class="badge rounded-pill counter">0</span></li>
+        </ul>
+    </div>
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+        <ul class="list-group list-group-7">
+            <li class="list-group-item list-group-item-head list-group-item-head-7">Current Month Progress</li>
+            <li class="list-group-item">Admission <span id="lg71" class="badge rounded-pill counter">0</span></li>
+            <li class="list-group-item">Disburse <span id="lg72" class="badge rounded-pill counter">0</span></li>
+            <li class="list-group-item">Dropout <span id="lg73" class="badge rounded-pill counter">0</span></li>
+        </ul>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+        <ul class="list-group list-group-8">
+            <li class="list-group-item list-group-item-head list-group-item-head-8">Loan & Center Summary</li>
+            <li class="list-group-item">Total Center <span id="lg81" class="badge bg-primary rounded-pill counter">0</span></li>
+            <li class="list-group-item">Total Loanee <span id="lg82" class="badge rounded-pill counter">0</span></li>
+        </ul>
+    </div>
+
+
+</div>
+
+<div class="row">
+    <div class="col-lg-8 col-md-8 col-sm-8">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">Year wise Disbursement, Repayment & Savings</h3>
+            </div>
+            <div class="panel-body div_chart_column">
+                <div id="columnchart_material"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-6 col-sm-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">Member, Borrower & Dorment Ratio</h3>
+            </div>
+            <div class="panel-body div_chart_pie">
+                <div id="piechart_3d"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 col-md-6 col-sm-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">Overdue Classification (Arear Aging)</h3>
+            </div>
+            <div class="panel-body">
+                <table id="topoffice" class="table table-striped display" width="100%">
+                    <thead>
+                        <tr>
+                            <th>SL</th>
+                            <th>Overdue Range</th>
+                            <th>Borrowers</th>
+                            @*<th>First</th>*@
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                @*<tr>
+                        <th scope="row">6</th>
+                        <td>>365 Days Drop</td>
+                        <td>8</td>
+                    </tr>*@
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (@ViewBag.OrgId == 12 || @ViewBag.OrgId == 218)
+{
+
+    <div class="modal fade" id="officeSelectDialog" tabindex="-1" role="dialog" aria-labelledby="officeSelectDialogLabel">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">×</button>
+                    <h4>Select office to work on.</h4>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <fieldset>
+                            @Html.Label("Office: ", htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10 col-sm-10">
+                                @Html.DropDownList("ddlOffice", employeeMaping)
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" class="btn btn-primary" data-dismiss="modal" id="officeSelectModalOk">Ok</a>
+                    <a href="#" class="btn btn-default" data-dismiss="modal" id="officeSelectModalCancel">Cancel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="modal fade" id="officeSelectDialog" tabindex="-1" role="dialog" aria-labelledby="officeSelectDialogLabel">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4>Select office to work on.</h4>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6">
+                                <input type="text" class="form-control" id="input-search" placeholder="Search office . . ." value="">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-8 col-sm-8">
+                                <h4>Office List</h4>
+                                <div id="treeview-searchable" class="treeview" style="height: 300px; overflow: auto;">
+
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-sm-4">
+                                <h4>Results</h4>
+                                <div id="search-output"></div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" class="btn btn-primary" id="officeSelectModalOk">Ok</a>
+                    <a href="#" class="btn btn-default" data-dismiss="modal" id="officeSelectModalCancel">Cancel</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/jqueryui")
+
+    <script type="text/javascript">
+        var showPopup = '@showBranchPopup';
+
+        $(document).ready(function () {
+            var orgId = '@ViewBag.OrgId';
+
+            if (orgId == 150)
+                $("#hideRepaymentClassification").hide();
+
+            CheckOffcLevel();
+            loadDashboardItems("");
+            BarChart("");
+            PieChart("");
+            Aging("");
+
+
+            $("#officeSelectModalOk").click(function () {
+                selectOffice();
+                loadDashboardItems("");
+                BarChart("");
+                PieChart("");
+                Aging("");
+                $('#officeSelectDialog').modal('hide');
+                $('#input-search').val('');
+
+                localStorage.setItem("isShowOfficePopup", "true");
+            });
+
+            $("#officeSelectModalCancel").click(function () {
+                window.location.href = "Account/Login";
+            });
+
+            if (showPopup == "True" && localStorage.getItem("isShowOfficePopup") != 'true') {
+                GetOfficeListTree();
+            }
+
+            $("#ddlZone").change(function () {
+                var HO_val = $("#ddlHO").val();
+                var zone_val = $("#ddlZone").val();
+
+                if (HO_val > 0 && zone_val > 0) {
+                    LoadddlArea();
+                    loadDashboardItems(zone_val);
+                    BarChart(zone_val);
+                    PieChart(zone_val);
+                    Aging(zone_val);
+                }
+                else if (zone_val = "0") {
+                    loadDashboardItems(HO_val);
+                    BarChart(HO_val);
+                    PieChart(HO_val);
+                    Aging(HO_val);
+                    $("#ddlArea").empty();
+                    $("#ddlOffice1").empty();
+                }
+                else {
+                    $("#ddlArea").empty();
+                    $("#ddlOffice1").empty();
+                }
+            });
+
+            function LoadddlArea(selectedValue = null) {
+                var HO_val = $("#ddlHO").val();
+                var zone_val = $("#ddlZone").val();
+
+                var ddlArea = $("#ddlArea");
+
+                $.ajax({
+                    type: 'GET',
+                    contentType: "application/json; charset=utf-8",
+                    url: '@Url.Action("GetAreaList", "GroupwiseReport", "http")',
+                    data: { HO_val: HO_val, zone_val: zone_val },
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function () {
+                        showBusyload(".bl_AreaList", { spinner: "accordion" });
+                    },
+                    success: function (data) {
+                        ddlArea.html('');
+                        ddlArea.append($('<option></option>').val("0").html("Select Area"));
+                        $.each(data, function (id, option) {
+                            ddlArea.append($('<option></option>').val(option.Value).html(option.Text));
+                        });
+
+                        if (selectedValue) {
+                            ddlArea.val(selectedValue);
+                        }
+                        $("#ddlOffice1").empty();
+                    },
+                    complete: function () {
+                        hideBusyload(".bl_AreaList");
+                    },
+                    error: function (request, status, error) {
+                        alert(request.statusText + "/" + request.statusText + "/" + error);
+                    }
+                });
+            }
+
+            $("#ddlArea").change(function () {
+                var HO_val = $("#ddlHO").val();
+                var zone_val = $("#ddlZone").val();
+                var area_val = $("#ddlArea").val();
+
+                if (HO_val > 0 && zone_val > 0 && area_val > 0) {
+                    LoadddlOffice();
+                    loadDashboardItems(area_val);
+                    BarChart(area_val);
+                    PieChart(area_val);
+                    Aging(area_val);
+                }
+                else if (area_val = "0") {
+                    loadDashboardItems(zone_val);
+                    BarChart(zone_val);
+                    PieChart(zone_val);
+                    Aging(zone_val);
+                    $("#ddlOffice1").empty();
+                }
+                else {
+                    $("#ddlOffice1").empty();
+                }
+            });
+
+            function LoadddlOffice(selectedValue = null) {
+                var HO_val = $("#ddlHO").val();
+                var zone_val = $("#ddlZone").val();
+                var area_val = $("#ddlArea").val();
+
+                var ddlOffice = $("#ddlOffice1");
+
+                $.ajax({
+                    type: 'GET',
+                    contentType: "application/json; charset=utf-8",
+                    url: '@Url.Action("GetBranchOfficeList", "GroupwiseReport", "http")',
+                    data: { HO_val: HO_val, zone_val: zone_val, area_val: area_val },
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function () {
+                        showBusyload(".bl_OfficeList", { spinner: "accordion" });
+                    },
+                    success: function (data) {
+                        ddlOffice.html('');
+                        ddlOffice.append($('<option></option>').val("0").html("Select Office"));
+                        $.each(data, function (id, option) {
+                            ddlOffice.append($('<option></option>').val(option.Value).html(option.Text));
+                        });
+
+                        if (selectedValue) {
+                            ddlOffice.val(selectedValue);
+                        }
+                    },
+                    complete: function () {
+                        hideBusyload(".bl_OfficeList");
+                    },
+                    error: function (request, status, error) {
+                        alert(request.statusText + "/" + request.statusText + "/" + error);
+                    }
+                });
+            }
+
+
+            $("#ddlOffice1").change(function () {
+                var area_val = $("#ddlArea").val();
+                var office_val = $("#ddlOffice1").val();
+                if (office_val > 0) {
+                    loadDashboardItems(office_val);
+                    BarChart(office_val);
+                    PieChart(office_val);
+                    Aging(office_val);
+                }
+                else if (office_val = "0") {
+                    loadDashboardItems(area_val);
+                    BarChart(area_val);
+                    PieChart(area_val);
+                    Aging(area_val);
+                }
+                else {
+                }
+
+            });
+        });
+
+
+        function selectOffice() {
+            //e.preventDefault();
+            var orgId = '@ViewBag.OrgId';
+            var officeId;
+            if (orgId == 12 || orgId == 218) {
+                officeId = $("#ddlOffice").val();
+            }
+            else {
+                officeId = selectedNode.id;
+            }
+
+            var obj = new Object();
+            obj.officeId = officeId;
+            var json = JSON.stringify(obj);
+            $.ajax({
+                type: 'POST',
+                contentType: "application/json; charset=utf-8",
+                url: '@Url.Action("SelectOffice", "Home")',
+                data: json,
+                dataType: 'json',
+                async: true,
+                success: function (result) {
+                    var ddl = $("#ddlOffice option:selected").text();
+
+                    $("#officeName").html(ddl);
+                    $("#dayInitialInfo").html(result.TransactionDashBoardString);
+                    $("#top-dayin-info").attr('data-content', result.TransactionDashBoardString);
+                    $("#lblBrach").html(result.OfficeName);
+                    $("#OfficeName").html(result.OfficeName);
+                    $("#OrgName").html(result.OrgName);
+                    $("#OfficeNameNew").html(result.OfficeName);
+                    $("#top-dayin-infoNew").html(result.TransactionDashBoardString);
+                },
+                error: function (request, status, error) {
+                    alert("Error occured.");
+                }
+            });
+        }
+        function showOfficeDialog() {
+            //$("#officeSelectDialog").dialog('open');
+            $('#officeSelectDialog').modal('show');
+        }
+
+        function loadDashboardItems(val_div) {
+            $.ajax({
+                type: 'GET',
+                contentType: "application/json; charset=utf-8",
+                url: '@Url.Action("GetDashboardItems", "Home")',
+                data: { officeid: val_div },
+                async: true,
+                success: function (result) {
+                    $("#lg11").html(result.TotalReceivable != null ? Number(result.TotalReceivable).toLocaleString() : 0);
+                    $("#lg12").html(result.TotalReceived != null ? Number(result.TotalReceived).toLocaleString() : 0);
+                    $("#lg13").html(result.OTR);
+
+                    $("#lg21").html(result.TotalDueLoanee != null ? Number(result.TotalDueLoanee).toLocaleString() : 0);
+                    $("#lg22").html(result.TotalDueAmount != null ? Number(result.TotalDueAmount).toLocaleString() : 0);
+                    $("#lg23").html(result.TotalSavings != null ? Number(result.TotalSavings).toLocaleString() : 0);
+
+                    $("#lg31").html(result.TotalDisbursement != null ? Number(result.TotalDisbursement).toLocaleString() : 0);
+                    $("#lg32").html(result.TotalOutStandingAmount != null ? Number(result.TotalOutStandingAmount).toLocaleString() : 0);
+                    //$("#lg33").html(result.TotalOverdue != null ? Number(result.TotalOverdue).toLocaleString() : 0);
+
+                    $("#lg41").html(result.TotalMember);
+                    $("#lg42").html(result.TotalActiveMember);
+                    $("#lg43").html(result.DormantMember);
+
+                    // 2nd Row
+
+                    $("#lg51").html(result.Income);
+                    $("#lg52").html(result.Expense);
+                    $("#lg53").html(result.ProfitOrLoss);
+
+                    $("#lg71").html(result.TotalTodaysMember);
+                    $("#lg72").html(result.TotalTodaysBorrower);
+                    $("#lg73").html(result.Ratio);
+
+                    $("#lg81").html(result.TotalCenter);
+                    $("#lg82").html(result.TotalLoanee);
+
+
+
+                    $('.counter').counterUp({
+                        delay: 10,
+                        time: 1000
+                    });
+                },
+                error: function (request, status, error) {
+                    alert("Error occured." + error);
+                }
+            });
+        }
+
+        google.load("visualization", "1", { packages: ["bar"] });
+
+        function BarChart(val_div) {
+            var chartData;
+
+            $.ajax({
+                type: "GET",
+                url: "/Home/GetBarChartData",
+                data: { officeid: val_div },
+                dataType: "json",
+                contentType: "application/json; chartset=utf-8",
+                beforeSend: function () {
+                    showBusyload(".div_chart_column");
+                },
+                success: function (data) {
+
+                    chartData = data;
+
+                    var barData = new google.visualization.DataTable();
+                    barData.addColumn('string', 'Year');
+                    barData.addColumn('number', 'Disbursement');
+                    barData.addColumn('number', 'Loan Repaid');
+                    barData.addColumn('number', 'Bad Loan');
+                    barData.addColumn('number', 'Over Due');
+                    barData.addColumn('number', 'Savings');
+
+                    $.each(chartData, function (i, d) {
+                        //console.log(chartData[i].BarDisbursements);
+                        barData.addRow([chartData[i].BarYear, chartData[i].BarDisbursements, chartData[i].BarLoanRepaid, chartData[i].BarBadLoans, chartData[i].BarOverDueAmount, chartData[i].BarSavings]);
+                        //barData.addRow([chartData[i].BarYear, chartData[i].BarDisbursements, chartData[i].BarLoanRepaid, chartData[i].BarBadLoans, chartData[i].BarOverDueAmount]);
+                    });
+
+                    var options = {
+                        title: 'Year Wise Disburse & Repayment',
+                        subtitle: 'Disbursement, Outstanding, Bad loan and Overdue: 2012-2014',
+                        colors: ['#32de84', '#5aa3eb', '#F44336', '#FF9800', '#af52bf'],
+                    };
+
+                    var chart = new google.charts.Bar(document.getElementById('columnchart_material'));
+                    chart.draw(barData, options);
+                },
+                complete: function () {
+                    hideBusyload(".div_chart_column");
+                },
+                error: function () {
+                    alert("Error loading data! Please try again.");
+                }
+            });
+        }
+
+        google.load("visualization", "1", { packages: ["corechart"] });
+        var chartData;
+
+        function PieChart(office_val) {
+            $.ajax({
+                type: "GET",
+                url: "/Home/GetPieChartData",
+                data: { officeid: office_val },
+                dataType: "json",
+                contentType: "application/json; chartset=utf-8",
+                beforeSend: function () {
+                    showBusyload(".div_chart_pie");
+                },
+                success: function (data) {
+                    chartData = data;
+                },
+                complete: function () {
+                    hideBusyload(".div_chart_pie");
+                },
+                error: function () {
+                    alert("Error loading data! Please try again.");
+                }
+            }).done(function () {
+                // after complete loading data
+                google.setOnLoadCallback(drawChart);
+                drawChart();
+            });
+        }
+
+        function drawChart() {
+            var data = new google.visualization.DataTable();
+            data.addColumn('string', 'word');
+            data.addColumn('number', 'count');
+
+            $.each(chartData, function (i, d) {
+                data.addRow([chartData[i].PieNode, chartData[i].PieValue]);
+            });
+
+            var options = {
+                title: '',
+                pieHole: 0.4,
+            };
+
+            var chart = new google.visualization.PieChart(document.getElementById('piechart_3d'));
+            chart.draw(data, options);
+        }
+
+        function Aging(office_val) {
+            var dtTable = $('#topoffice');
+            $.ajax({
+                type: 'GET',
+                contentType: "application/json; charset=utf-8",
+                url: '@Url.Action("GetArrearAging", "Home", "http")',
+                data: { officeid: office_val },
+                dataType: 'json',
+                async: true,
+                success: function (ArrearItem) {
+                    var tableBody = dtTable.find('tbody');
+                    var TotDebit = 0;
+                    var TotCredit = 0;
+                    tableBody.empty();
+                    $.each(ArrearItem, function (index, acc) {
+                        var sl = index + 1;
+                        tableBody.append('<tr>' +
+                                     '<td style="text-align:center;">' + sl + '</td>' +
+                                     '<td>' + acc.ItemName + '</td>' +
+                                     '<td>' + acc.Members + '</td>' +
+                                     '</tr>')
+                    })
+                },
+                error: function (request, status, error) {
+                    $("#loading").hide();
+                    $("#dvMessage").attr('class', 'failed');
+                    $("#dvMessage").html(request.statusText);
+                    $("#dvMessage").show();
+                }
+            });
+        }
+
+
+        function CheckOffcLevel() {
+            var offcLevel = $('#lblOffcLevel').html();
+            var firstLevel = $('#lblFirstLevel').html();
+            var secondLevel = $('#lblSecondLevel').html();
+            var thirdLevel = $('#lblThirdLevel').html();
+            var fourthLevel = $('#lblFourthLevel').html();
+            console.log("Office-level : " + offcLevel);
+            //console.log(firstLevel +":"+ secondLevel +":"+ thirdLevel +":"+ fourthLevel);
+
+            if (offcLevel == 1) {
+                GetHO(firstLevel);
+                GetZone(firstLevel, secondLevel);
+                $("#ddlHO").prop("disabled", true);
+                $("#ddlArea").html("<option value=''>Select Area</option>");
+                $("#ddlOffice1").html("<option value=''>Select Office</option>");
+            }
+            else if (offcLevel == 2) {
+                GetHO(firstLevel);
+                GetZone(firstLevel, secondLevel);
+                GetArea(firstLevel, secondLevel, null);
+                $("#ddlHO").prop("disabled", true);
+                $("#ddlZone").prop("disabled", true);
+                $("#ddlOffice1").html("<option value=''>Select Office</option>");
+            }
+            else if (offcLevel == 3) {
+                GetHO(firstLevel);
+                GetZone(firstLevel, secondLevel);
+                GetArea(firstLevel, secondLevel, thirdLevel);
+                GetOffice(firstLevel, secondLevel, thirdLevel, null);
+                $("#ddlHO").prop("disabled", true);
+                $("#ddlZone").prop("disabled", true);
+                $("#ddlArea").prop("disabled", true);
+            }
+            else {
+                GetHO(firstLevel);
+                GetZone(firstLevel, secondLevel);
+                GetArea(firstLevel, secondLevel, thirdLevel);
+                GetOffice(firstLevel, secondLevel, thirdLevel, fourthLevel);
+                $("#ddlHO").prop("disabled", true);
+                $("#ddlZone").prop("disabled", true);
+                $("#ddlArea").prop("disabled", true);
+                $("#ddlOffice1").prop("disabled", true);
+            }
+        }
+
+        function GetHO(ddlVal) {
+            var ddlHO = $("#ddlHO");
+            $.ajax({
+                type: 'GET',
+                contentType: "application/json; charset=utf-8",
+                url: '@Url.Action("GetHOList", "AccLedgerReport", "http")',
+                data: {},
+                dataType: 'json',
+                async: true,
+                success: function (data) {
+                    ddlHO.html('');
+                    $.each(data, function (id, option) {
+                        ddlHO.append($('<option></option>').val(option.Value).html(option.Text));
+                    });
+                    if (ddlVal != null) {
+                        $('#ddlHO').val(ddlVal);
+                    }
+                },
+                error: function (request, status, error) {
+                    alert(request.statusText + "/" + request.statusText + "/" + error);
+                }
+            });
+        }
+
+        function GetZone(HO_val, ddlVal) {
+            var ddlZone = $("#ddlZone");
+            $.ajax({
+                type: 'GET',
+                contentType: "application/json; charset=utf-8",
+                url: '@Url.Action("GetZoneList", "AccBalanceSheet", "http")',
+                data: { HO_val: HO_val },
+                dataType: 'json',
+                async: true,
+                success: function (data) {
+                    ddlZone.html('');
+                    $.each(data, function (id, option) {
+                        ddlZone.append($('<option></option>').val(option.Value).html(option.Text));
+                    });
+                    if (ddlVal != null) {
+                        $('#ddlZone').val(ddlVal);
+                    }
+                },
+                error: function (request, status, error) {
+                    alert(request.statusText + "/" + request.statusText + "/" + error);
+                }
+            });
+        }
+
+        function GetArea(HO_val, zone_val, ddlVal) {
+            var ddlArea = $("#ddlArea");
+            $.ajax({
+                type: 'GET',
+                contentType: "application/json; charset=utf-8",
+                url: '@Url.Action("GetAreaList", "AccBalanceSheet", "http")',
+                data: { HO_val: HO_val, zone_val: zone_val },
+                dataType: 'json',
+                async: true,
+                success: function (data) {
+                    ddlArea.html('');
+                    $.each(data, function (id, option) {
+                        ddlArea.append($('<option></option>').val(option.Value).html(option.Text));
+                    });
+                    if (ddlVal != null) {
+                        $('#ddlArea').val(ddlVal);
+                    }
+                },
+                error: function (request, status, error) {
+                    alert(request.statusText + "/" + request.statusText + "/" + error);
+                }
+            });
+        }
+
+        function GetOffice(HO_val, zone_val, area_val, ddlVal) {
+            var ddlOffice = $("#ddlOffice1");
+            $.ajax({
+                type: 'GET',
+                contentType: "application/json; charset=utf-8",
+                url: '/AccBalanceSheet/GetOfficeList',
+                data: { HO_val: HO_val, zone_val: zone_val, area_val: area_val },
+                dataType: 'json',
+                async: true,
+                success: function (data) {
+                    ddlOffice.html('');
+                    $.each(data, function (id, option) {
+                        ddlOffice.append($('<option></option>').val(option.Value).html(option.Text));
+                    });
+
+                    if (ddlVal != null) {
+                        $('#ddlOffice1').val(ddlVal);
+                    }
+                },
+                error: function (request, status, error) {
+                    alert(request.statusText + "/" + request.statusText + "/" + error);
+                }
+            });
+        }
+
+    </script>
+}

@@ -1,0 +1,11 @@
+D:\TFS\BuroReporting\CenterManager_SSRS\Source\Utility\bin\Debug\Utility.dll
+D:\TFS\BuroReporting\CenterManager_SSRS\Source\Utility\bin\Debug\Utility.pdb
+D:\TFS\BuroReporting\CenterManager_SSRS\Source\Utility\obj\Debug\Utility.csproj.CoreCompileInputs.cache
+D:\TFS\BuroReporting\CenterManager_SSRS\Source\Utility\obj\Debug\Utility.dll
+D:\TFS\BuroReporting\CenterManager_SSRS\Source\Utility\obj\Debug\Utility.pdb
+D:\TFS\BuroReporting\CenterManager_SSRS\Source\Utility\obj\Debug\Utility.csproj.AssemblyReference.cache
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\Utility\bin\Debug\Utility.dll
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\Utility\bin\Debug\Utility.pdb
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\Utility\obj\Debug\Utility.csproj.CoreCompileInputs.cache
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\Utility\obj\Debug\Utility.dll
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\Utility\obj\Debug\Utility.pdb

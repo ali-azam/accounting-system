@@ -1,0 +1,9 @@
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\BasicDataAccess\bin\Debug\BasicDataAccess.dll
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\BasicDataAccess\bin\Debug\BasicDataAccess.pdb
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\BasicDataAccess\bin\Debug\Utility.dll
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\BasicDataAccess\bin\Debug\Utility.pdb
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\BasicDataAccess\obj\Debug\BasicDataAccess.csproj.AssemblyReference.cache
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\BasicDataAccess\obj\Debug\BasicDataAccess.csproj.CoreCompileInputs.cache
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\BasicDataAccess\obj\Debug\BasicDataAccess.csproj.CopyComplete
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\BasicDataAccess\obj\Debug\BasicDataAccess.dll
+D:\git\gBanker\GithubCopilot\CenterManager_SSRS\Source\BasicDataAccess\obj\Debug\BasicDataAccess.pdb
